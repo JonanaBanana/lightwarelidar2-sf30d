@@ -24,10 +24,8 @@ ament_target_dependencies(sf40c rclcpp sensor_msgs)
 add_executable(sf45b src/sf45b.cpp)
 ament_target_dependencies(sf45b rclcpp sensor_msgs)
 
-# target_include_directories(sf40c PRIVATE
-#   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/lightwarelidar2>
-#   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/lightwarelidar2/linux>
-#   $<INSTALL_INTERFACE:include>)
+add_executable(sf30d src/sf30d.cpp)
+ament_target_dependencies(sf30d rclcpp sensor_msgs)
 
 target_link_libraries(sf40c
   lwNx
@@ -41,9 +39,16 @@ target_link_libraries(sf45b
   serialPortLinux
 )
 
+target_link_libraries(sf30d
+  lwNx
+  platformLinux
+  serialPortLinux
+)
+
 install(TARGETS
   sf40c
   sf45b
+  sf30d
   DESTINATION lib/${PROJECT_NAME})
   
 ament_package()
