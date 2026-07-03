@@ -10,7 +10,7 @@ int64_t platformGetMicrosecond() {
 	return time.tv_sec * 1000000 + time.tv_nsec / 1000;
 }
 
-int32_t platformGetMillisecond() {
+uint32_t platformGetMillisecond() {
 	return (platformGetMicrosecond() / 1000);
 }
 

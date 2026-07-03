@@ -77,6 +77,9 @@ int main(int argc, char** argv) {
 
 	std::deque<float> window;
 
+	uint32_t readingCount  = 0;
+	auto     lastStatusTime = node->now();
+
 	while (rclcpp::ok()) {
 		float distance = readDistanceAscii(serial);
 		if (distance > 0.0f) {
@@ -97,6 +100,17 @@ int main(int argc, char** argv) {
 			sensor_msgs::msg::LaserScan smoothedMsg = scanMsg;
 			smoothedMsg.ranges[0] = smoothed;
 			scanSmoothedPub->publish(smoothedMsg);
+
+			++readingCount;
+
+			double elapsed = (stamp - lastStatusTime).seconds();
+			if (elapsed >= 2.0) {
+				RCLCPP_INFO(node->get_logger(),
+					"AGL  raw: %.2f m  smoothed: %.2f m  rate: %.1f Hz",
+					distance, smoothed, readingCount / elapsed);
+				readingCount   = 0;
+				lastStatusTime = stamp;
+			}
 		}
 		rclcpp::spin_some(node);
 	}

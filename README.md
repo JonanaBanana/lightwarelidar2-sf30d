@@ -1,6 +1,34 @@
 # LightWare Optoelectronics ROS2 driver package
 
-## sf40c Node
+## sf30d Node
+
+This node interfaces with an SF30/D and publishes distance readings as LaserScan messages.
+
+Note: The sensor must be pre-configured (via LightWare Studio) with USB ASCII output enabled.
+
+### Published topics
+/alt_raw (sensor_msgs/LaserScan)
+
+The raw distance reading, published as a single-element LaserScan for each measurement received.
+
+/alt_smoothed (sensor_msgs/LaserScan)
+
+A moving-average smoothed version of the distance reading, using the last `smoothing_window` samples.
+
+### Parameters
+~port (string, default: /dev/ttyACM0)
+
+The communications port used to interface with the SF30/D.
+
+~frame_id (string, default: sf30d)
+
+The transformation frame.
+
+~smoothing_window (int, default: 5)
+
+The number of samples averaged together to produce the smoothed reading.
+
+## sf40c Node — REMOVED
 
 This node interfaces with an SF40/C and passes laser scan data to the laserscan topic.
 
@@ -20,7 +48,7 @@ The communications port used to interface with the SF40/C.
 
 The transformation frame.
 
-## sf45b Node
+## sf45b Node — REMOVED
 
 This node interfaces with an SF45/B and passes point cloud data to the pointcloud topic.
 

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(lightwarelidar2)
+project(lightwarelidar2-sf30d)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
@@ -18,26 +18,8 @@ include_directories(
   include/lightwarelidar2/linux
 )
 
-add_executable(sf40c src/sf40c.cpp)
-ament_target_dependencies(sf40c rclcpp sensor_msgs)
-
-add_executable(sf45b src/sf45b.cpp)
-ament_target_dependencies(sf45b rclcpp sensor_msgs)
-
 add_executable(sf30d src/sf30d.cpp)
 ament_target_dependencies(sf30d rclcpp sensor_msgs)
-
-target_link_libraries(sf40c
-  lwNx
-  platformLinux
-  serialPortLinux
-)
-
-target_link_libraries(sf45b
-  lwNx
-  platformLinux
-  serialPortLinux
-)
 
 target_link_libraries(sf30d
   lwNx
@@ -46,8 +28,6 @@ target_link_libraries(sf30d
 )
 
 install(TARGETS
-  sf40c
-  sf45b
   sf30d
   DESTINATION lib/${PROJECT_NAME})
   

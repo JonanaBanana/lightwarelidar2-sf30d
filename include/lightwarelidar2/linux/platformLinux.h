@@ -14,7 +14,7 @@
 void platformInit();
 
 int64_t platformGetMicrosecond();
-int32_t platformGetMillisecond();
+uint32_t platformGetMillisecond();
 bool platformSleep(int32_t TimeMS);
 
 lwSerialPort* platformCreateSerialPort();
